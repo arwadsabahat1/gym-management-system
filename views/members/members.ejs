@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Members</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h2>Members</h2>
+
+<a href="/members/new">Add Member</a>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Phone</th>
+<th>Plan</th>
+<th>Actions</th>
+</tr>
+
+<% members.forEach(member => { %>
+
+<tr>
+<td><%= member.name %></td>
+<td><%= member.age %></td>
+<td><%= member.phone %></td>
+<td><%= member.plan %></td>
+
+<td>
+<a href="/members/edit/<%= member._id %>">Edit</a>
+
+<form action="/members/delete/<%= member._id %>" method="POST">
+<button type="submit">Delete</button>
+</form>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

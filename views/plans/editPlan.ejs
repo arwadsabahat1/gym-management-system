@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Plan</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h2>Edit Plan</h2>
+
+<form action="/plans/update/<%= plan._id %>" method="POST">
+
+<label>Plan Name</label><br>
+<input type="text" name="name" value="<%= plan.name %>"><br><br>
+
+<label>Duration</label><br>
+<input type="text" name="duration" value="<%= plan.duration %>"><br><br>
+
+<label>Price</label><br>
+<input type="number" name="price" value="<%= plan.price %>"><br><br>
+
+<button type="submit">Update Plan</button>
+
+</form>
+
+<br>
+<a href="/plans">Back</a>
+
+</body>
+</html>

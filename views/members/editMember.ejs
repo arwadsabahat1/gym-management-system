@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Member</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h2>Edit Member</h2>
+
+<form action="/members/update/<%= member._id %>" method="POST">
+
+<label>Name</label><br>
+<input name="name" value="<%= member.name %>"><br><br>
+
+<label>Age</label><br>
+<input name="age" value="<%= member.age %>"><br><br>
+
+<label>Phone</label><br>
+<input name="phone" value="<%= member.phone %>"><br><br>
+
+<label>Plan</label><br>
+<input name="plan" value="<%= member.plan %>"><br><br>
+
+<button type="submit">Update</button>
+
+</form>
+
+<br>
+<a href="/members">Back</a>
+
+</body>
+</html>

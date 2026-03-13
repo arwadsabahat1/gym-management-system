@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payments</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<h2>Payments</h2>
+
+<a href="/payments/new">Add Payment</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+<th>Member</th>
+<th>Plan</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+
+<% payments.forEach(payment => { %>
+
+<tr>
+
+<td><%= payment.memberName %></td>
+<td><%= payment.plan %></td>
+<td><%= payment.amount %></td>
+<td><%= payment.date %></td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>
