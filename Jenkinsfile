@@ -3,34 +3,23 @@ pipeline {
 
     stages {
 
-        stage('Clone Repo') {
+        stage('Build Docker Image') {
             steps {
-                git 'https://github.com/arwadsabahat1/gym-management-system.git'
+                sh 'docker build -t gym-app .'
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Stop Old Container') {
             steps {
-                sh 'npm install'
+                sh 'docker stop gym-app-container || true'
+                sh 'docker rm gym-app-container || true'
             }
         }
 
-        stage('Stop Old Containers') {
+        stage('Run Container') {
             steps {
-                sh 'docker-compose down || true'
+                sh 'docker run -d -p 3001:3000 --name gym-app-container gym-app'
             }
-        }
-
-        stage('Deploy with Docker Compose') {
-            steps {
-                sh 'docker-compose up -d'
-            }
-        }
-    }
-
-    post {
-        success {
-            echo "Deployment Successful"
         }
     }
 }
