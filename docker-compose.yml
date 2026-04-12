@@ -1,0 +1,25 @@
+services:
+  app:
+    image: gym-app
+    container_name: gym-app-container
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb+srv://admin123:admin123@clustergymmanagementpro.yqpnxfr.mongodb.net/?retryWrites=true&w=majority
+      - PORT=3000
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6
+    container_name: gym-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
+
